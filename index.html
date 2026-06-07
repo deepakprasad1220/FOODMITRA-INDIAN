@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>FoodMitra - Best Deals, Best Meals | Food Delivery App</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f8f8;
+      color: #1c1c1e;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.05);
+    }
+
+    /* Header */
+    .header {
+      background: #ffffff;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .location-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .location-bar i {
+      color: #ef4f5f;
+    }
+    .location-text {
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    .profile-icon {
+      width: 36px;
+      height: 36px;
+      background: #ef4f5f10;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4f5f;
+      cursor: pointer;
+    }
+    .search-bar {
+      background: #f5f5f6;
+      border-radius: 30px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #8e8e93;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .search-bar i {
+      color: #ef4f5f;
+    }
+
+    /* Search Modal */
+    .search-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: white;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+    }
+    .search-modal.active {
+      display: flex;
+    }
+    .search-header {
+      padding: 16px;
+      background: white;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-header input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: #f5f5f6;
+      border-radius: 30px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-header i {
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .search-results {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .search-result-icon {
+      width: 50px;
+      height: 50px;
+      background: #f5f5f6;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .search-result-info h4 {
+      font-size: 0.95rem;
+    }
+    .search-result-info p {
+      font-size: 0.7rem;
+      color: #6b6b6f;
+    }
+    .search-result-type {
+      font-size: 0.6rem;
+      background: #ef4f5f10;
+      color: #ef4f5f;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+
+    /* Categories */
+    .categories {
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      background: #f5f5f6;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: #ef4f5f;
+      color: white;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 16px;
+      margin: 16px 0 12px;
+    }
+    .section-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .restaurant-card {
+      margin: 0 16px 16px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .restaurant-img {
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .offer-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: #ef4f5f;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .restaurant-info {
+      padding: 12px;
+    }
+    .restaurant-name {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .rating {
+      background: #267e3e;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+    }
+    .cuisine {
+      font-size: 0.75rem;
+      color: #6b6b6f;
+      margin: 6px 0;
+    }
+    .delivery-info {
+      font-size: 0.7rem;
+      color: #6b6b6f;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Food Item */
+    .food-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      margin: 0 16px;
+    }
+    .food-details h4 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .food-details p {
+      font-size: 0.7rem;
+      color: #6b6b6f;
+      margin: 4px 0;
+    }
+    .food-price {
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .add-btn {
+      background: white;
+      border: 1px solid #ef4f5f;
+      color: #ef4f5f;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    /* Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1c1c1e;
+      color: white;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 25;
+      border-radius: 30px 30px 0 0;
+      cursor: pointer;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+      font-weight: 600;
+    }
+    .cart-bar.show {
+      transform: translateY(0);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 16px 22px;
+      border-top: 1px solid #f0f0f0;
+      z-index: 20;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: #8e8e93;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: #ef4f5f;
+    }
+    .nav-item i {
+      font-size: 22px;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: flex-end;
+      z-index: 100;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 30px 30px 0 0;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .modal-header i {
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .quantity-control button {
+      background: #f0f0f0;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .checkout-btn {
+      background: #ef4f5f;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      border-radius: 40px;
+      font-weight: 700;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .order-card {
+      margin: 0 16px 16px;
+      background: white;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #f0f0f0;
+    }
+    .order-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .status-placed { background: #fef3c7; color: #d97706; }
+    .status-delivered { background: #dcfce7; color: #15803d; }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mt-2 { margin-top: 8px; }
+    .profile-field {
+      background: #f5f5f6;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    .wallet-card {
+      background: linear-gradient(135deg, #ef4f5f, #ff7e5e);
+      color: white;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 20px;
+      right: 20px;
+      background: #1c1c1e;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      border-radius: 40px;
+      z-index: 110;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="location-bar">
+      <i class="fas fa-map-marker-alt"></i>
+      <span class="location-text">MG Road, Bangalore</span>
+      <div class="profile-icon" id="profileBtn"><i class="fas fa-user"></i></div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <i class="fas fa-search"></i>
+      <span>Search for restaurant, cuisine or dish...</span>
+    </div>
+  </div>
+
+  <div class="categories" id="categoriesList"></div>
+  <div id="mainContent"></div>
+
+  <div class="cart-bar" id="cartBar">
+    <span><i class="fas fa-shopping-bag"></i> <span id="cartItemCount">0</span> items</span>
+    <span>View Cart →</span>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" data-nav="home"><i class="fas fa-home"></i><span>Home</span></button>
+    <button class="nav-item" data-nav="orders"><i class="fas fa-receipt"></i><span>Orders</span></button>
+    <button class="nav-item" data-nav="offers"><i class="fas fa-tag"></i><span>Offers</span></button>
+    <button class="nav-item" data-nav="wallet"><i class="fas fa-wallet"></i><span>Wallet</span></button>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-header">
+      <i class="fas fa-arrow-left" id="closeSearch"></i>
+      <input type="text" id="searchInput" placeholder="Search for restaurants or dishes..." autofocus>
+      <i class="fas fa-times" id="clearSearch" style="color:#8e8e93;"></i>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div style="text-align:center; padding:40px; color:#8e8e93;">
+        <i class="fas fa-search" style="font-size:2rem; margin-bottom:12px;"></i>
+        <p>Search for your favorite restaurant or dish</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other Modals -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header"><h3>Your Cart</h3><i class="fas fa-times" onclick="closeModal('cartModal')"></i></div>
+      <div id="cartItemsList"></div>
+      <div id="cartTotal" class="mt-2"></div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <div class="modal" id="restaurantModal">
+    <div class="modal-content">
+      <div class="modal-header"><h3 id="restoName">Menu</h3><i class="fas fa-times" onclick="closeModal('restaurantModal')"></i></div>
+      <div id="menuItemsList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <div class="modal-header"><h3>My Account</h3><i class="fas fa-times" onclick="closeModal('profileModal')"></i></div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="offersModal">
+    <div class="modal-content">
+      <div class="modal-header"><h3>🍕 Exclusive Offers</h3><i class="fas fa-times" onclick="closeModal('offersModal')"></i></div>
+      <div id="offersContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+</div>
+
+<script>
+  // ==================== DATA ====================
+  let currentUser = JSON.parse(localStorage.getItem("foodmitra_user")) || null;
+  let cart = JSON.parse(localStorage.getItem("foodmitra_cart")) || [];
+  let activeCategory = "All";
+  let currentNav = "home";
+
+  const restaurants = [
+    { id: "r1", name: "Biryani Mahal", cuisine: "Indian, Biryani", rating: 4.4, deliveryTime: "25-30 min", priceForTwo: 450, image: "https://images.unsplash.com/photo-1563379091339-03b21a4a9e2f?w=400&h=200&fit=crop", offer: "20% OFF", isOpen: true },
+    { id: "r2", name: "Pizza Piazza", cuisine: "Italian, Fast Food", rating: 4.2, deliveryTime: "30-35 min", priceForTwo: 600, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=200&fit=crop", offer: "Buy 1 Get 1", isOpen: true },
+    { id: "r3", name: "Rolls Express", cuisine: "North Indian, Rolls", rating: 4.5, deliveryTime: "20-25 min", priceForTwo: 300, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=200&fit=crop", offer: "Free Drink", isOpen: true },
+    { id: "r4", name: "South Spice", cuisine: "South Indian", rating: 4.3, deliveryTime: "20-25 min", priceForTwo: 280, image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&h=200&fit=crop", offer: "15% OFF", isOpen: true },
+    { id: "r5", name: "Wok & Sushi", cuisine: "Asian, Chinese", rating: 4.6, deliveryTime: "35-40 min", priceForTwo: 750, image: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=200&fit=crop", offer: "Combo Offer", isOpen: true }
+  ];
+
+  const menuItems = {
+    r1: [
+      { id: "f1", name: "Chicken Biryani", price: 249, category: "Biryani", isVeg: false, description: "Hyderabadi style with raita" },
+      { id: "f2", name: "Mutton Biryani", price: 349, category: "Biryani", isVeg: false, description: "Tender mutton pieces" },
+      { id: "f3", name: "Veg Biryani", price: 199, category: "Biryani", isVeg: true, description: "Fresh vegetables" },
+      { id: "f4", name: "Chicken 65", price: 189, category: "Starters", isVeg: false, description: "Spicy fried chicken" }
+    ],
+    r2: [
+      { id: "f5", name: "Margherita Pizza", price: 299, category: "Pizza", isVeg: true, description: "Classic cheese & basil" },
+      { id: "f6", name: "Pepperoni Pizza", price: 399, category: "Pizza", isVeg: false, description: "Spicy pepperoni" },
+      { id: "f7", name: "Garlic Breadsticks", price: 129, category: "Sides", isVeg: true, description: "Cheesy garlic bread" }
+    ],
+    r3: [
+      { id: "f8", name: "Paneer Tikka Roll", price: 99, category: "Rolls", isVeg: true, description: "Fresh paneer" },
+      { id: "f9", name: "Chicken Shawarma Roll", price: 119, category: "Rolls", isVeg: false, description: "Juicy chicken" },
+      { id: "f10", name: "Double Egg Roll", price: 89, category: "Rolls", isVeg: false, description: "Egg loaded" }
+    ],
+    r4: [
+      { id: "f11", name: "Masala Dosa", price: 79, category: "Dosa", isVeg: true, description: "Crispy & buttery" },
+      { id: "f12", name: "Idli Vada Combo", price: 89, category: "Combo", isVeg: true, description: "2 idli + 2 vada" },
+      { id: "f13", name: "Filter Coffee", price: 35, category: "Beverages", isVeg: true, description: "South Indian special" }
+    ],
+    r5: [
+      { id: "f14", name: "Hakka Noodles", price: 179, category: "Noodles", isVeg: true, description: "Stir fried" },
+      { id: "f15", name: "Chilli Chicken", price: 229, category: "Starters", isVeg: false, description: "Spicy & saucy" },
+      { id: "f16", name: "Sushi Platter", price: 599, category: "Sushi", isVeg: false, description: "8 pieces assorted" }
+    ]
+  };
+
+  const allCategories = ["All", "Biryani", "Pizza", "Rolls", "South Indian", "Chinese"];
+
+  // ==================== HELPER FUNCTIONS ====================
+  function showToast(msg) {
+    const toast = document.getElementById("toastMsg");
+    toast.innerText = msg;
+    toast.style.display = "block";
+    setTimeout(() => toast.style.display = "none", 2000);
+  }
+
+  function saveCart() {
+    localStorage.setItem("foodmitra_cart", JSON.stringify(cart));
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cartItemCount").innerText = totalItems;
+    const cartBar = document.getElementById("cartBar");
+    if (totalItems > 0) cartBar.classList.add("show");
+    else cartBar.classList.remove("show");
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove("active");
+  }
+
+  function openModal(modalId) {
+    document.getElementById(modalId).classList.add("active");
+  }
+
+  // ==================== SEARCH FUNCTIONALITY ====================
+  function performSearch(query) {
+    if (!query.trim()) {
+      document.getElementById("searchResults").innerHTML = `
+        <div style="text-align:center; padding:40px; color:#8e8e93;">
+          <i class="fas fa-search" style="font-size:2rem; margin-bottom:12px;"></i>
+          <p>Type something to search restaurants or dishes</p>
+        </div>
+      `;
+      return;
+    }
+
+    const lowerQuery = query.toLowerCase();
+    
+    // Search in restaurants
+    const matchedRestaurants = restaurants.filter(r => 
+      r.name.toLowerCase().includes(lowerQuery) || 
+      r.cuisine.toLowerCase().includes(lowerQuery)
+    );
+    
+    // Search in food items across all restaurants
+    const matchedFoods = [];
+    for (const [restId, items] of Object.entries(menuItems)) {
+      const restaurant = restaurants.find(r => r.id === restId);
+      items.forEach(item => {
+        if (item.name.toLowerCase().includes(lowerQuery) || 
+            item.category.toLowerCase().includes(lowerQuery)) {
+          matchedFoods.push({
+            ...item,
+            restaurantId: restId,
+            restaurantName: restaurant?.name
+          });
+        }
+      });
+    }
+
+    let html = "";
+    
+    if (matchedRestaurants.length === 0 && matchedFoods.length === 0) {
+      html = `<div style="text-align:center; padding:40px; color:#8e8e93;">
+        <i class="fas fa-search" style="font-size:2rem; margin-bottom:12px;"></i>
+        <p>No results found for "${query}"</p>
+        <p style="font-size:0.8rem;">Try searching for biryani, pizza, or rolls</p>
+      </div>`;
+    } else {
+      if (matchedRestaurants.length > 0) {
+        html += `<h3 style="margin-bottom:12px;">🍽️ Restaurants (${matchedRestaurants.length})</h3>`;
+        matchedRestaurants.forEach(r => {
+          html += `
+            <div class="search-result-item" onclick="openRestaurantFromSearch('${r.id}')">
+              <div class="search-result-icon"><i class="fas fa-store"></i></div>
+              <div class="search-result-info">
+                <h4>${r.name} <span class="search-result-type">Restaurant</span></h4>
+                <p>${r.cuisine} • ⭐ ${r.rating} • ${r.deliveryTime}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+      
+      if (matchedFoods.length > 0) {
+        html += `<h3 style="margin:20px 0 12px;">🍕 Dishes (${matchedFoods.length})</h3>`;
+        matchedFoods.forEach(f => {
+          html += `
+            <div class="search-result-item" onclick="openFoodFromSearch('${f.restaurantId}', '${f.id}')">
+              <div class="search-result-icon">${f.isVeg ? '🥬' : '🍗'}</div>
+              <div class="search-result-info">
+                <h4>${f.name} <span class="search-result-type">${f.category}</span></h4>
+                <p>${f.restaurantName} • ₹${f.price} • ${f.description}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+    
+    document.getElementById("searchResults").innerHTML = html;
+  }
+
+  function openRestaurantFromSearch(restId) {
+    document.getElementById("searchModal").classList.remove("active");
+    openRestaurant(restId);
+  }
+
+  function openFoodFromSearch(restId, foodId) {
+    document.getElementById("searchModal").classList.remove("active");
+    const food = menuItems[restId]?.find(f => f.id === foodId);
+    if (food) {
+      addToCart(restId, food);
+      showToast(`Added ${food.name} to cart`);
+    }
+  }
+
+  // ==================== CART & ORDER FUNCTIONS ====================
+  function addToCart(restaurantId, foodItem) {
+    if (!currentUser) {
+      showToast("Please login to add items to cart");
+      openModal("profileModal");
+      return;
+    }
+    const existing = cart.find(i => i.id === foodItem.id && i.restaurantId === restaurantId);
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({ 
+        ...foodItem, 
+        restaurantId, 
+        quantity: 1, 
+        restaurantName: restaurants.find(r => r.id === restaurantId)?.name 
+      });
+    }
+    saveCart();
+    showToast(`Added ${foodItem.name} to cart`);
+  }
+
+  function updateQuantity(itemId, delta) {
+    const item = cart.find(i => i.id === itemId);
+    if (item) {
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== itemId);
+      }
+      saveCart();
+      if (document.getElementById("cartModal").classList.contains("active")) {
+        renderCartModal();
+      }
+    }
+  }
+
+  function renderCartModal() {
+    const container = document.getElementById("cartItemsList");
+    if (cart.length === 0) {
+      container.innerHTML = "<div style='text-align:center; padding:40px; color:#8e8e93;'>Your cart is empty</div>";
+      document.getElementById("cartTotal").innerHTML = "";
+      return;
+    }
+    let html = "";
+    let subtotal = 0;
+    cart.forEach(item => {
+      subtotal += item.price * item.quantity;
+      html += `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong><br/><small>₹${item.price} × ${item.quantity}</small></div>
+          <div class="quantity-control">
+            <button onclick="updateQuantity('${item.id}', -1)">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="updateQuantity('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    });
+    const total = subtotal + 30;
+    container.innerHTML = html;
+    document.getElementById("cartTotal").innerHTML = `
+      <div class="flex-between"><span>Subtotal</span><span>₹${subtotal}</span></div>
+      <div class="flex-between"><span>Delivery Fee</span><span>₹30</span></div>
+      <div class="flex-between" style="font-weight:700; margin-top:12px;"><span>Total</span><span>₹${total}</span></div>
+    `;
+  }
+
+  function placeOrder() {
+    if (!currentUser) { showToast("Please login"); return; }
+    if (cart.length === 0) { showToast("Cart is empty"); return; }
+    
+    const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+    const total = subtotal + 30;
+    const order = {
+      id: "ORD" + Date.now(),
+      userId: currentUser.uid,
+      restaurantName: cart[0]?.restaurantName,
+      items: cart.map(i => ({ name: i.name, qty: i.quantity, price: i.price })),
+      total: total,
+      status: "Placed",
+      date: new Date().toISOString()
+    };
+    
+    let orders = JSON.parse(localStorage.getItem("foodmitra_orders")) || [];
+    orders.unshift(order);
+    localStorage.setItem("foodmitra_orders", JSON.stringify(orders));
+    
+    cart = [];
+    saveCart();
+    closeModal("cartModal");
+    showToast(`Order placed! #${order.id}`);
+    setActiveNav("orders");
+    renderOrders();
+  }
+
+  // ==================== RENDER FUNCTIONS ====================
+  function renderHome() {
+    let filtered = restaurants;
+    if (activeCategory !== "All") {
+      filtered = restaurants.filter(r => r.cuisine.includes(activeCategory));
+    }
+    
+    let html = `<div class="section-header"><h3>Restaurants near you</h3></div>`;
+    filtered.forEach(r => {
+      html += `
+        <div class="restaurant-card" onclick="openRestaurant('${r.id}')">
+          <div class="restaurant-img" style="background-image: url('${r.image}');">
+            <div class="offer-badge">${r.offer}</div>
+          </div>
+          <div class="restaurant-info">
+            <div class="restaurant-name"><span>${r.name}</span><span class="rating">⭐ ${r.rating}</span></div>
+            <div class="cuisine">${r.cuisine}</div>
+            <div class="delivery-info"><span>🕒 ${r.deliveryTime}</span><span>💰 ₹${r.priceForTwo} for two</span></div>
+          </div>
+        </div>
+      `;
+    });
+    document.getElementById("mainContent").innerHTML = html;
+  }
+
+  window.openRestaurant = (restId) => {
+    const resto = restaurants.find(r => r.id === restId);
+    document.getElementById("restoName").innerHTML = resto.name;
+    const menu = menuItems[restId] || [];
+    let menuHtml = "";
+    menu.forEach(item => {
+      menuHtml += `
+        <div class="food-item-card">
+          <div class="food-details">
+            <h4>${item.name} ${item.isVeg ? '🟢' : '🔴'}</h4>
+            <p>${item.description}</p>
+            <div class="food-price">₹${item.price}</div>
+          </div>
+          <button class="add-btn" onclick="addToCart('${restId}', ${JSON.stringify(item).replace(/"/g, '&quot;')})">Add</button>
+        </div>
+      `;
+    });
+    document.getElementById("menuItemsList").innerHTML = menuHtml;
+    openModal("restaurantModal");
+  };
+
+  function renderOrders() {
+    let orders = JSON.parse(localStorage.getItem("foodmitra_orders")) || [];
+    if (currentUser) orders = orders.filter(o => o.userId === currentUser.uid);
+    
+    let html = `<div class="section-header"><h3>📦 My Orders</h3></div>`;
+    if (orders.length === 0) {
+      html += `<div style="text-align:center; padding:60px; color:#8e8e93;"><i class="fas fa-receipt" style="font-size:3rem;"></i><p>No orders yet</p></div>`;
+    } else {
+      orders.forEach(order => {
+        html += `
+          <div class="order-card">
+            <div class="flex-between"><strong>${order.restaurantName}</strong><span class="order-status status-placed">${order.status}</span></div>
+            <div class="mt-2" style="font-size:0.8rem;">${order.items.map(i => `${i.qty}x ${i.name}`).join(", ")}</div>
+            <div class="flex-between mt-2"><strong>₹${order.total}</strong><span>${new Date(order.date).toLocaleString()}</span></div>
+          </div>
+        `;
+      });
+    }
+    document.getElementById("mainContent").innerHTML = html;
+  }
+
+  function renderOffers() {
+    document.getElementById("offersContent").innerHTML = `
+      <div class="wallet-card"><i class="fas fa-gift"></i><h3>WELCOME50</h3><p>50% OFF on first order above ₹199</p></div>
+      <div class="wallet-card" style="background: linear-gradient(135deg, #059669, #10b981);"><i class="fas fa-truck"></i><h3>FREE DELIVERY</h3><p>Free delivery on orders above ₹499</p></div>
+      <div class="wallet-card" style="background: linear-gradient(135deg, #2563eb, #3b82f6);"><i class="fas fa-users"></i><h3>REFER & EARN</h3><p>Refer a friend and get ₹100 wallet cash</p></div>
+    `;
+    openModal("offersModal");
+  }
+
+  function renderWallet() {
+    let balance = currentUser ? (JSON.parse(localStorage.getItem(`wallet_${currentUser.uid}`)) || 150) : 0;
+    let html = `
+      <div class="wallet-card"><div class="flex-between"><span>Wallet Balance</span><span style="font-size:1.5rem;">₹${balance}</span></div></div>
+      <div class="section-header"><h3>Add Money</h3></div>
+      <div style="display:flex; gap:12px; padding:0 16px;">
+        <button class="add-btn" onclick="addMoney(100)">+ ₹100</button>
+        <button class="add-btn" onclick="addMoney(500)">+ ₹500</button>
+        <button class="add-btn" onclick="addMoney(1000)">+ ₹1000</button>
+      </div>
+    `;
+    document.getElementById("mainContent").innerHTML = html;
+  }
+
+  function addMoney(amount) {
+    if (!currentUser) { showToast("Login first"); return; }
+    let balance = JSON.parse(localStorage.getItem(`wallet_${currentUser.uid}`)) || 0;
+    balance += amount;
+    localStorage.setItem(`wallet_${currentUser.uid}`, balance);
+    showToast(`₹${amount} added!`);
+    renderWallet();
+  }
+
+  function renderProfileModal() {
+    if (!currentUser) {
+      document.getElementById("profileContent").innerHTML = `
+        <div class="profile-field">
+          <input type="text" id="loginName" class="input-field" placeholder="Full Name">
+          <input type="email" id="loginEmail" class="input-field" placeholder="Email">
+          <input type="tel" id="loginPhone" class="input-field" placeholder="Phone">
+          <button id="doLoginBtn" class="checkout-btn">Login / Sign Up</button>
+        </div>
+      `;
+      document.getElementById("doLoginBtn")?.addEventListener("click", () => {
+        const name = document.getElementById("loginName").value;
+        const email = document.getElementById("loginEmail").value;
+        if (name && email) {
+          currentUser = { uid: Date.now().toString(), name, email };
+          localStorage.setItem("foodmitra_user", JSON.stringify(currentUser));
+          if (!localStorage.getItem(`wallet_${currentUser.uid}`)) localStorage.setItem(`wallet_${currentUser.uid}`, 50);
+          showToast(`Welcome ${name}!`);
+          closeModal("profileModal");
+          renderCurrentView();
+        } else showToast("Fill all fields");
+      });
+    } else {
+      document.getElementById("profileContent").innerHTML = `
+        <div class="profile-field">
+          <div class="flex-between"><span>Name</span><strong>${currentUser.name}</strong></div>
+          <div class="flex-between mt-2"><span>Email</span><strong>${currentUser.email}</strong></div>
+        </div>
+        <button id="logoutBtn" class="checkout-btn" style="background:#64748b;">Logout</button>
+      `;
+      document.getElementById("logoutBtn")?.addEventListener("click", () => {
+        currentUser = null;
+        localStorage.removeItem("foodmitra_user");
+        cart = [];
+        saveCart();
+        showToast("Logged out");
+        closeModal("profileModal");
+        renderCurrentView();
+      });
+    }
+  }
+
+  function renderCategories() {
+    const container = document.getElementById("categoriesList");
+    let html = "";
+    allCategories.forEach(cat => {
+      html += `<div class="chip ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${cat}</div>`;
+    });
+    container.innerHTML = html;
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeCategory = chip.getAttribute("data-cat");
+        renderCategories();
+        renderHome();
+      });
+    });
+  }
+
+  function setActiveNav(nav) {
+    currentNav = nav;
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
+      if (item.getAttribute("data-nav") === nav) item.classList.add("active");
+    });
+  }
+
+  function renderCurrentView() {
+    if (currentNav === "home") renderHome();
+    else if (currentNav === "orders") renderOrders();
+    else if (currentNav === "offers") renderOffers();
+    else if (currentNav === "wallet") renderWallet();
+  }
+
+  // ==================== INIT ====================
+  function init() {
+    renderCategories();
+    renderHome();
+    saveCart();
+    
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setActiveNav(btn.getAttribute("data-nav"));
+        renderCurrentView();
+      });
+    });
+    
+    document.getElementById("profileBtn").addEventListener("click", () => {
+      renderProfileModal();
+      openModal("profileModal");
+    });
+    document.getElementById("cartBar").addEventListener("click", () => {
+      renderCartModal();
+      openModal("cartModal");
+    });
+    document.getElementById("checkoutBtn").addEventListener("click", placeOrder);
+    
+    // Search functionality
+    document.getElementById("searchBar").addEventListener("click", () => {
+      document.getElementById("searchModal").classList.add("active");
+      document.getElementById("searchInput").focus();
+    });
+    document.getElementById("closeSearch").addEventListener("click", () => {
+      document.getElementById("searchModal").classList.remove("active");
+    });
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      performSearch("");
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      performSearch(e.target.value);
+    });
+  }
+
+  window.addToCart = addToCart;
+  window.updateQuantity = updateQuantity;
+  window.closeModal = closeModal;
+  window.addMoney = addMoney;
+  window.openRestaurant = openRestaurant;
+  window.openRestaurantFromSearch = openRestaurantFromSearch;
+  window.openFoodFromSearch = openFoodFromSearch;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC1BkvcQzPcur9EWjaSGu4b4BO9HXVQmpI",
+  authDomain: "foodmitra-6af52.firebaseapp.com",
+  projectId: "foodmitra-6af52",
+  storageBucket: "foodmitra-6af52.firebasestorage.app",
+  messagingSenderId: "548857047339",
+  appId: "1:548857047339:web:dd00c2118bbdfb9fc9fd6e"
+};
+  init();
+</script>
+</body>
+</html>
